@@ -63,7 +63,7 @@ async fn handle_ws_client(mut socket: WebSocket, state: Arc<WebState>) {
     loop {
         tokio::select! {
             _ = ping_interval.tick() => {
-                if socket.send(Message::Ping(Vec::new())).await.is_err() {
+                if socket.send(Message::Ping(Vec::new().into())).await.is_err() {
                     break;
                 }
             }
@@ -78,7 +78,7 @@ async fn handle_ws_client(mut socket: WebSocket, state: Arc<WebState>) {
                 match recv_res {
                     Ok(packet) => {
                         if let Ok(json_str) = serde_json::to_string(&packet) {
-                            if socket.send(Message::Text(json_str)).await.is_err() {
+                            if socket.send(Message::Text(json_str.into())).await.is_err() {
                                 break;
                             }
                         }
@@ -89,7 +89,7 @@ async fn handle_ws_client(mut socket: WebSocket, state: Arc<WebState>) {
                         }
                         .to_wire_packet();
                         if let Ok(json_str) = serde_json::to_string(&warn_pkt) {
-                            if socket.send(Message::Text(json_str)).await.is_err() {
+                            if socket.send(Message::Text(json_str.into())).await.is_err() {
                                 break;
                             }
                         }

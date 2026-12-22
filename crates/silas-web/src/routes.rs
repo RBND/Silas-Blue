@@ -72,83 +72,83 @@ pub fn build_router(state: Arc<WebState>) -> Router {
         .route("/search/test", post(api_search_test))
         .route("/guilds", get(api_list_guilds))
         .route(
-            "/guilds/:guild_id/config",
+            "/guilds/{guild_id}/config",
             get(api_get_guild_config).put(api_put_guild_config),
         )
-        .route("/guilds/:guild_id/icon", post(api_set_guild_icon))
-        .route("/guilds/:guild_id/roles", get(api_get_guild_roles))
-        .route("/guilds/:guild_id/channels", get(api_get_guild_channels))
-        .route("/guilds/:guild_id/emojis", get(api_get_guild_emojis))
-        .route("/guilds/:guild_id/members", get(api_search_guild_members))
+        .route("/guilds/{guild_id}/icon", post(api_set_guild_icon))
+        .route("/guilds/{guild_id}/roles", get(api_get_guild_roles))
+        .route("/guilds/{guild_id}/channels", get(api_get_guild_channels))
+        .route("/guilds/{guild_id}/emojis", get(api_get_guild_emojis))
+        .route("/guilds/{guild_id}/members", get(api_search_guild_members))
         .route(
-            "/guilds/:guild_id/grants",
+            "/guilds/{guild_id}/grants",
             get(api_list_guild_grants).post(api_upsert_guild_grant),
         )
         .route(
-            "/guilds/:guild_id/grants/:grant_id",
+            "/guilds/{guild_id}/grants/{grant_id}",
             delete(api_delete_guild_grant),
         )
-        .route("/guilds/:guild_id/audit-log", get(api_get_guild_audit_log))
+        .route("/guilds/{guild_id}/audit-log", get(api_get_guild_audit_log))
         .route("/audit-log", get(api_get_global_audit_log))
-        .route("/guilds/:guild_id/quota/reset", post(api_reset_guild_quota))
+        .route("/guilds/{guild_id}/quota/reset", post(api_reset_guild_quota))
         .route(
-            "/guilds/:guild_id/memory/clear",
+            "/guilds/{guild_id}/memory/clear",
             post(api_clear_guild_memory),
         )
         .route(
-            "/guilds/:guild_id/reddit",
+            "/guilds/{guild_id}/reddit",
             get(api_list_guild_reddit_subs).post(api_create_guild_reddit_sub),
         )
         .route(
-            "/guilds/:guild_id/reddit/:sub_id",
+            "/guilds/{guild_id}/reddit/{sub_id}",
             delete(api_delete_guild_reddit_sub),
         )
         .route(
-            "/guilds/:guild_id/cases",
+            "/guilds/{guild_id}/cases",
             get(api_list_mod_cases).post(api_create_mod_case),
         )
         .route(
-            "/guilds/:guild_id/cases/:case_id/reason",
+            "/guilds/{guild_id}/cases/{case_id}/reason",
             put(api_update_mod_case_reason),
         )
         .route(
-            "/guilds/:guild_id/cases/:case_id",
+            "/guilds/{guild_id}/cases/{case_id}",
             delete(api_deactivate_mod_case),
         )
         .route(
-            "/guilds/:guild_id/strikes",
+            "/guilds/{guild_id}/strikes",
             get(api_get_guild_strikes),
         )
         .route(
-            "/guilds/:guild_id/strikes/decay",
+            "/guilds/{guild_id}/strikes/decay",
             post(api_decay_guild_strikes),
         )
         .route(
-            "/guilds/:guild_id/automod",
+            "/guilds/{guild_id}/automod",
             get(api_get_automod_config).put(api_put_automod_config),
         )
         .route(
-            "/guilds/:guild_id/logging",
+            "/guilds/{guild_id}/logging",
             get(api_get_logging_config).put(api_put_logging_config),
         )
         .route(
-            "/guilds/:guild_id/greetings",
+            "/guilds/{guild_id}/greetings",
             get(api_get_greetings_config).put(api_put_greetings_config),
         )
         .route(
-            "/guilds/:guild_id/reaction-roles",
+            "/guilds/{guild_id}/reaction-roles",
             get(api_list_reaction_roles).post(api_create_reaction_roles),
         )
         .route(
-            "/guilds/:guild_id/reaction-roles/:group_id",
+            "/guilds/{guild_id}/reaction-roles/{group_id}",
             delete(api_delete_reaction_role_group),
         )
         .route(
-            "/guilds/:guild_id/triggers",
+            "/guilds/{guild_id}/triggers",
             get(api_list_custom_triggers).post(api_create_custom_trigger),
         )
         .route(
-            "/guilds/:guild_id/triggers/:trigger_name",
+            "/guilds/{guild_id}/triggers/{trigger_name}",
             delete(api_delete_custom_trigger),
         )
         .route(
@@ -156,27 +156,27 @@ pub fn build_router(state: Arc<WebState>) -> Router {
             post(api_tagscript_preview),
         )
         .route(
-            "/guilds/:guild_id/activity/config",
+            "/guilds/{guild_id}/activity/config",
             get(api_get_activity_config).put(api_put_activity_config),
         )
         .route(
-            "/guilds/:guild_id/activity/leaderboard",
+            "/guilds/{guild_id}/activity/leaderboard",
             get(api_get_activity_leaderboard),
         )
         .route(
-            "/guilds/:guild_id/activity/rewards",
+            "/guilds/{guild_id}/activity/rewards",
             get(api_list_activity_rewards).post(api_create_activity_reward),
         )
         .route(
-            "/guilds/:guild_id/activity/rewards/:rule_id",
+            "/guilds/{guild_id}/activity/rewards/{rule_id}",
             delete(api_delete_activity_reward),
         )
         .route(
-            "/guilds/:guild_id/activity/points/adjust",
+            "/guilds/{guild_id}/activity/points/adjust",
             post(api_adjust_activity_points),
         )
         .route(
-            "/guilds/:guild_id/command-channels",
+            "/guilds/{guild_id}/command-channels",
             get(api_get_command_channels).put(api_put_command_channels),
         )
         .route("/reddit/generate-secret", post(api_generate_reddit_secret))
