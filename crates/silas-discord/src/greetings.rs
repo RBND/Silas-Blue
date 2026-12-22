@@ -234,7 +234,7 @@ mod tests {
     use silas_core::tagscript::TagScriptEmbedField;
 
     #[test]
-    fn test_tagscript_embed_conversion() {
+    fn test_tagscript_embed_conversion() -> Result<(), Box<dyn std::error::Error>> {
         let ts_embed = TagScriptEmbed {
             title: Some("Welcome Title".to_string()),
             description: Some("Welcome description text".to_string()),
@@ -252,9 +252,34 @@ mod tests {
         };
 
         let serenity_embed = tagscript_embed_to_serenity(&ts_embed);
-        // Verify serenity embed serialization does not panic
-        let json = serde_json::to_value(&serenity_embed);
-        assert!(json.is_ok());
+        let json = serde_json::to_value(&serenity_embed)?;
+        assert_eq!(json.get("title").and_then(|v| v.as_str()), Some("Welcome Title"));
+        assert_eq!(
+            json.get("description").and_then(|v| v.as_str()),
+            Some("Welcome description text")
+        );
+        assert_eq!(json.get("color").and_then(|v| v.as_u64()), Some(0x57F287));
+        assert_eq!(
+            json.get("image").and_then(|v| v.get("url")).and_then(|v| v.as_str()),
+            Some("https://example.com/banner.png")
+        );
+        assert_eq!(
+            json.get("thumbnail").and_then(|v| v.get("url")).and_then(|v| v.as_str()),
+            Some("https://example.com/thumb.png")
+        );
+        assert_eq!(
+            json.get("footer").and_then(|v| v.get("text")).and_then(|v| v.as_str()),
+            Some("Welcome footer")
+        );
+        let first_field = json
+            .get("fields")
+            .and_then(|v| v.as_array())
+            .and_then(|a| a.first())
+            .ok_or("missing first embed field")?;
+        assert_eq!(first_field.get("name").and_then(|v| v.as_str()), Some("Rules"));
+        assert_eq!(first_field.get("value").and_then(|v| v.as_str()), Some("Be kind"));
+        assert_eq!(first_field.get("inline").and_then(|v| v.as_bool()), Some(true));
+        Ok(())
     }
 }
 

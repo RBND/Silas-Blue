@@ -333,24 +333,7 @@ pub async fn evaluate_message_triggers(
         }
 
         // Match pattern
-        let matches = match trigger.match_mode.as_str() {
-            "exact" => content.eq_ignore_ascii_case(&trigger.trigger_name),
-            "prefix" => content.to_lowercase().starts_with(&trigger.trigger_name.to_lowercase()),
-            "contains" => content.to_lowercase().contains(&trigger.trigger_name.to_lowercase()),
-            "regex" => {
-                if let Ok(re) = regex::RegexBuilder::new(&trigger.trigger_name)
-                    .size_limit(64 * 1024)
-                    .build()
-                {
-                    re.is_match(content)
-                } else {
-                    false
-                }
-            }
-            _ => false,
-        };
-
-        if !matches {
+        if !matches_trigger_pattern(&trigger.trigger_name, &trigger.match_mode, content) {
             continue;
         }
 
@@ -496,45 +479,45 @@ pub async fn evaluate_message_triggers(
     false
 }
 
+/// Evaluates whether `content` matches `pattern` under the given trigger `mode`.
+pub(crate) fn matches_trigger_pattern(pattern: &str, mode: &str, content: &str) -> bool {
+    match mode {
+        "exact" => content.eq_ignore_ascii_case(pattern),
+        "prefix" => content.to_lowercase().starts_with(&pattern.to_lowercase()),
+        "contains" => content.to_lowercase().contains(&pattern.to_lowercase()),
+        "regex" => regex::RegexBuilder::new(pattern)
+            .size_limit(64 * 1024)
+            .build()
+            .is_ok_and(|re| re.is_match(content)),
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use regex::Regex;
-
-    fn matches_pattern(pattern: &str, mode: &str, content: &str) -> bool {
-        match mode {
-            "exact" => content.eq_ignore_ascii_case(pattern),
-            "prefix" => content.to_lowercase().starts_with(&pattern.to_lowercase()),
-            "contains" => content.to_lowercase().contains(&pattern.to_lowercase()),
-            "regex" => {
-                if let Ok(re) = Regex::new(pattern) {
-                    re.is_match(content)
-                } else {
-                    false
-                }
-            }
-            _ => false,
-        }
-    }
+    use super::matches_trigger_pattern;
 
     #[test]
     fn test_match_modes() {
         // Exact
-        assert!(matches_pattern("!help", "exact", "!help"));
-        assert!(matches_pattern("!help", "exact", "!HELP"));
-        assert!(!matches_pattern("!help", "exact", "!help please"));
+        assert!(matches_trigger_pattern("!help", "exact", "!help"));
+        assert!(matches_trigger_pattern("!help", "exact", "!HELP"));
+        assert!(!matches_trigger_pattern("!help", "exact", "!help please"));
 
         // Prefix
-        assert!(matches_pattern("!faq", "prefix", "!faq rules"));
-        assert!(matches_pattern("!faq", "prefix", "!FAQ"));
-        assert!(!matches_pattern("!faq", "prefix", "check !faq"));
+        assert!(matches_trigger_pattern("!faq", "prefix", "!faq rules"));
+        assert!(matches_trigger_pattern("!faq", "prefix", "!FAQ"));
+        assert!(!matches_trigger_pattern("!faq", "prefix", "check !faq"));
 
         // Contains
-        assert!(matches_pattern("discord.gg", "contains", "join discord.gg/rust"));
-        assert!(!matches_pattern("discord.gg", "contains", "hello world"));
+        assert!(matches_trigger_pattern("discord.gg", "contains", "join discord.gg/rust"));
+        assert!(!matches_trigger_pattern("discord.gg", "contains", "hello world"));
 
-        // Regex
-        assert!(matches_pattern(r"^!rank\s+\d+$", "regex", "!rank 42"));
-        assert!(!matches_pattern(r"^!rank\s+\d+$", "regex", "!rank foo"));
+        // Regex (valid, invalid, and unknown mode)
+        assert!(matches_trigger_pattern(r"^!rank\s+\d+$", "regex", "!rank 42"));
+        assert!(!matches_trigger_pattern(r"^!rank\s+\d+$", "regex", "!rank foo"));
+        assert!(!matches_trigger_pattern(r"[unclosed(", "regex", "anything"));
+        assert!(!matches_trigger_pattern("!help", "unknown_mode", "!help"));
     }
 }
 

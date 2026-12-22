@@ -13,7 +13,7 @@ members = [
 ]
 
 [workspace.package]
-version = "6.0.19"
+version = "6.0.20"
 edition = "2021"
 authors = ["RobotsNeverDie <https://github.com/RBND/Silas-Blue>"]
 license = "LicenseRef-RBND-NC-1.2"
@@ -33,7 +33,7 @@ indexing_slicing = "deny"
 string_slice = "deny"
 
 [workspace.dependencies]
-tokio = { version = "1.40", features = ["full"] }
+tokio = { version = "1.55", features = ["full"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2.0"
@@ -41,12 +41,12 @@ anyhow = "1.0"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
-regex = "1.11"
-dashmap = "6.1"
+regex = "1.13"
+dashmap = "6.2"
 parking_lot = "0.13"
-indexmap = "2.6"
-arc-swap = "1.7"
-uuid = { version = "1.10", features = ["v4", "serde"] }
+indexmap = "2.15"
+arc-swap = "1.9"
+uuid = { version = "1.29", features = ["v4", "serde"] }
 url = "2.5"
 base64 = "0.23"
 sha2 = "0.10"
@@ -54,7 +54,7 @@ hmac = "0.12"
 subtle = "2.6"
 rand = "0.8"
 hex = "0.4"
-zeroize = { version = "1.8", features = ["derive"] }
+zeroize = { version = "1.9", features = ["derive"] }
 ed25519-dalek = { version = "2.1", default-features = false, features = ["std", "fast"] }
 rusqlite = { version = "0.41", features = ["bundled", "backup"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream", "gzip"] }
@@ -67,11 +67,11 @@ serenity = { version = "0.12", default-features = false, features = ["client", "
 axum = { version = "0.7", features = ["ws", "macros"] }
 tower = "0.5"
 tower-http = { version = "0.7", features = ["limit", "set-header", "trace"] }
-rust-embed = "8.5"
+rust-embed = "8.14"
 mime_guess = "2.0"
-cookie = "0.18"
-clap = { version = "4.5", features = ["derive", "env"] }
-open = "5.3"
+cookie = "0.18.3"
+clap = { version = "4.6", features = ["derive", "env"] }
+open = "5.4"
 self-replace = "1.5"
 
 # Workspace internal crates

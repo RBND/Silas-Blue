@@ -127,7 +127,13 @@ pub fn validate_endpoint_url(
                 "IP address {ip} is blocked by SSRF security policy"
             )));
         }
-        if is_remote_cloud && !allow_local_remote && ip.is_loopback() {
+        let is_loopback = match ip {
+            IpAddr::V4(v4) => v4.is_loopback(),
+            IpAddr::V6(v6) => {
+                v6.is_loopback() || v6.to_ipv4_mapped().is_some_and(|v4| v4.is_loopback())
+            }
+        };
+        if is_remote_cloud && !allow_local_remote && is_loopback {
             return Err(AiError::InvalidUrl(
                 "Remote cloud API URL cannot target loopback IP".to_owned(),
             ));
@@ -147,6 +153,9 @@ fn is_blocked_metadata_or_special_ip(ip: IpAddr) -> bool {
                 || v4 == Ipv4Addr::new(100, 100, 100, 200) // Alibaba Cloud metadata
         }
         IpAddr::V6(v6) => {
+            if let Some(v4) = v6.to_ipv4_mapped() {
+                return is_blocked_metadata_or_special_ip(IpAddr::V4(v4));
+            }
             v6.is_multicast()
                 || v6.is_unspecified()
                 || (v6.segments().first().copied().unwrap_or(0) & 0xffc0 == 0xfe80) // fe80::/10 link-local
@@ -395,9 +404,14 @@ mod tests {
     #[test]
     fn test_ssrf_blocks_cloud_metadata_and_credentials() {
         assert!(validate_endpoint_url("http://169.254.169.254/latest/meta-data/", false, true).is_err());
+        assert!(validate_endpoint_url("http://[::ffff:169.254.169.254]/latest/meta-data/", false, true).is_err());
+        assert!(validate_endpoint_url("http://metadata.google.internal/computeMetadata/v1/", false, true).is_err());
+        assert!(validate_endpoint_url("http://0.0.0.0:11434", false, true).is_err());
         assert!(validate_endpoint_url("http://user:pass@127.0.0.1:11434", false, true).is_err());
         assert!(validate_endpoint_url("file:///etc/passwd", false, true).is_err());
         assert!(validate_endpoint_url("http://127.0.0.1:11434", true, false).is_err());
+        assert!(validate_endpoint_url("http://[::1]:11434", true, false).is_err());
+        assert!(validate_endpoint_url("http://[::ffff:127.0.0.1]:11434", true, false).is_err());
         assert!(validate_endpoint_url("http://127.0.0.1:11434", false, false).is_ok());
         assert!(validate_endpoint_url("https://api.xiaomimimo.com/v1", true, false).is_ok());
     }

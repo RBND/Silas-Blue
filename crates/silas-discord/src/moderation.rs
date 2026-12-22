@@ -1207,6 +1207,15 @@ mod tests {
     fn test_mod_commands_suite_count() {
         let cmds = mod_commands();
         assert_eq!(cmds.len(), 17);
+        let mut names = std::collections::HashSet::new();
+        for cmd in &cmds {
+            assert!(!cmd.name.is_empty(), "command name must not be empty");
+            assert!(
+                names.insert(cmd.name.clone()),
+                "duplicate moderation command name: {}",
+                cmd.name
+            );
+        }
     }
 }
 

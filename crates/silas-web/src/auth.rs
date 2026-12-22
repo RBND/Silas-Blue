@@ -581,6 +581,12 @@ mod tests {
         assert!(claims.is_owner);
         assert_eq!(claims.epoch, 1);
 
+        // Tampered token (modified payload or signature) must be rejected
+        let mut tampered = token.clone();
+        let last = tampered.pop().unwrap_or('a');
+        tampered.push(if last == 'a' { 'b' } else { 'a' });
+        assert!(auth.verify_session_token(&tampered, &settings).is_none());
+
         // Incrementing session_epoch immediately invalidates existing cookie
         settings.session_epoch = 2;
         assert!(auth.verify_session_token(&token, &settings).is_none());
