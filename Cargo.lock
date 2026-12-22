@@ -2628,7 +2628,7 @@ dependencies = [
 
 [[package]]
 name = "silas-ai"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -2646,11 +2646,12 @@ dependencies = [
 
 [[package]]
 name = "silas-cli"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "chrono",
  "clap",
  "open",
+ "rustls",
  "silas-ai",
  "silas-core",
  "silas-discord",
@@ -2665,7 +2666,7 @@ dependencies = [
 
 [[package]]
 name = "silas-core"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "chrono",
  "dashmap 6.2.1",
@@ -2685,7 +2686,7 @@ dependencies = [
 
 [[package]]
 name = "silas-discord"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -2712,7 +2713,7 @@ dependencies = [
 
 [[package]]
 name = "silas-migrate"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "chrono",
  "clap",
@@ -2726,7 +2727,7 @@ dependencies = [
 
 [[package]]
 name = "silas-search"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -2747,7 +2748,7 @@ dependencies = [
 
 [[package]]
 name = "silas-storage"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "arc-swap",
  "chrono",
@@ -2768,7 +2769,7 @@ dependencies = [
 
 [[package]]
 name = "silas-updater"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "chrono",
  "ed25519-dalek",
@@ -2788,7 +2789,7 @@ dependencies = [
 
 [[package]]
 name = "silas-web"
-version = "6.1.0"
+version = "6.1.1"
 dependencies = [
  "axum",
  "base64 0.23.1",

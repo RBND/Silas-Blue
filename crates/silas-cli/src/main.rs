@@ -63,6 +63,9 @@ struct CliArgs {
 
 #[tokio::main]
 async fn main() {
+    // Install ring as the default rustls CryptoProvider when both ring and aws-lc-rs
+    // are enabled transitively (serenity -> reqwest 0.12/ring, workspace -> reqwest 0.13/aws-lc-rs).
+    let _ = rustls::crypto::ring::default_provider().install_default();
     if let Err(e) = run().await {
         eprintln!("Fatal startup error: {e}");
         std::process::exit(1);

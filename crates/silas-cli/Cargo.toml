@@ -26,3 +26,4 @@ tracing.workspace = true
 tracing-subscriber.workspace = true
 chrono.workspace = true
 open.workspace = true
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
